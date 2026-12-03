@@ -7,19 +7,36 @@ function nextFrame(): Promise<void> {
 }
 
 const WEB_FONT_WAIT_TIMEOUT_MS = 2000
+let lastFontsReady: Promise<FontFaceSet> | undefined
+let lastFontWait: Promise<void> | undefined
 
 function waitForWebFonts(): Promise<void> {
+  const fontsReady = document.fonts.ready
+  if (fontsReady === lastFontsReady && lastFontWait !== undefined) {
+    return lastFontWait
+  }
+
+  lastFontsReady = fontsReady
   let timeoutId: number | undefined
-  return Promise.race([
-    document.fonts.ready.then(() => undefined),
-    new Promise<void>((resolve) => {
+  lastFontWait = Promise.race([
+    fontsReady.then(() => true),
+    new Promise<boolean>((resolve) => {
       timeoutId = window.setTimeout(() => {
-        resolve()
+        resolve(false)
       }, WEB_FONT_WAIT_TIMEOUT_MS)
     }),
-  ]).finally(() => {
-    if (timeoutId !== undefined) window.clearTimeout(timeoutId)
-  })
+  ])
+    .finally(() => {
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+    })
+    .then((fontReady) => {
+      if (!fontReady) {
+        console.warn(
+          `[storybook-addon] web fonts did not finish loading within ${String(WEB_FONT_WAIT_TIMEOUT_MS)}ms; continuing story checks`,
+        )
+      }
+    })
+  return lastFontWait
 }
 
 export async function waitForWebFontsAndLayout(): Promise<void> {
