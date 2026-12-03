@@ -12,6 +12,7 @@ import {
   unhandledApiRequestCheck,
   waitForPendingApiRequests,
 } from '#checks/unhandled-api-request-check.js'
+import { waitForWebFontsAndLayout } from '#checks/wait-for-web-fonts.js'
 
 export {
   configureUnhandledApiRequestCheck,
@@ -65,6 +66,7 @@ export const afterEach: AfterEach<WebRenderer> = async (context) => {
   // a fire-and-forget fetch() from a mount-time effect can still be in
   // flight here — wait for it before the checks read their state.
   await waitForPendingApiRequests()
+  await waitForWebFontsAndLayout()
   for (const check of checks) {
     check.assert(context.parameters, context.canvasElement)
   }
