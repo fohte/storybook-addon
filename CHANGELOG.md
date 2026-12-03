@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/fohte/storybook-addon/compare/v0.2.1...v0.2.2) (2026-12-03)
+
+
+### Features
+
+* **deps:** support Vitest 5 ([#98](https://github.com/fohte/storybook-addon/issues/98)) ([a522e9f](https://github.com/fohte/storybook-addon/commit/a522e9f7bf097c011856159e0d56df47b34f36fd))
+
 ## [0.2.1](https://github.com/fohte/storybook-addon/compare/v0.2.0...v0.2.1) (2026-11-14)
 
 
