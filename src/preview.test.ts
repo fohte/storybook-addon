@@ -31,18 +31,28 @@ describe('preview afterEach', () => {
     document.body.append(root)
 
     let scrollWidth = 49
+    const clientWidth = 45
+    const checkedSizes: { scrollWidth: number; clientWidth: number }[] = []
     Object.defineProperty(component, 'scrollWidth', {
       get: () => scrollWidth,
       configurable: true,
     })
     Object.defineProperty(component, 'clientWidth', {
-      value: 45,
+      get: () => {
+        checkedSizes.push({ scrollWidth, clientWidth })
+        return clientWidth
+      },
       configurable: true,
     })
     Object.defineProperty(component, 'clientHeight', {
       value: 20,
       configurable: true,
     })
+    const initialSize = {
+      scrollWidth: component.scrollWidth,
+      clientWidth: component.clientWidth,
+    }
+    checkedSizes.length = 0
 
     let resizeObserverCallback: ResizeObserverCallback | undefined
     class TestResizeObserver {
@@ -82,14 +92,19 @@ describe('preview afterEach', () => {
     resolveFonts()
     await checkPromise
 
+    const finalSize = { scrollWidth, clientWidth }
     const checkResult = () => ({
-      initialSize: { scrollWidth: 49, clientWidth: 45 },
+      initialSize,
+      finalSize,
+      checkedSizes,
       framesBeforeFontsReady,
       frameCount,
       result: 'passed',
     })
     expect(checkResult()).toEqual({
       initialSize: { scrollWidth: 49, clientWidth: 45 },
+      finalSize: { scrollWidth: 45, clientWidth: 45 },
+      checkedSizes: [{ scrollWidth: 45, clientWidth: 45 }],
       framesBeforeFontsReady: 0,
       frameCount: 2,
       result: 'passed',
