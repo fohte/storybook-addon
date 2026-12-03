@@ -39,15 +39,17 @@ describe('waitForWebFontsAndLayout', () => {
     progress.push(`before-fonts:${String(frames.length)}`)
 
     resolveFonts()
-    await Promise.resolve()
-    await Promise.resolve()
-    await Promise.resolve()
+    for (let attempt = 0; frames.length === 0 && attempt < 10; attempt += 1) {
+      await Promise.resolve()
+    }
     progress.push(`font-frame:${String(frames.length)}`)
 
     const firstFrame = frames.shift()
     if (firstFrame === undefined) throw new Error('first frame was not queued')
     firstFrame(0)
-    await Promise.resolve()
+    for (let attempt = 0; frames.length === 0 && attempt < 10; attempt += 1) {
+      await Promise.resolve()
+    }
     progress.push(`next-frame:${String(frames.length)}`)
 
     const secondFrame = frames.shift()
