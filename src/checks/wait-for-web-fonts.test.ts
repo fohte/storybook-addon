@@ -40,6 +40,8 @@ describe('waitForWebFontsAndLayout', () => {
 
     resolveFonts()
     await Promise.resolve()
+    await Promise.resolve()
+    await Promise.resolve()
     progress.push(`font-frame:${String(frames.length)}`)
 
     const firstFrame = frames.shift()
