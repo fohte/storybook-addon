@@ -59,12 +59,28 @@ export const beforeEach: BeforeEach<WebRenderer> = () => {
   for (const check of checks) check.reset()
 }
 
+async function waitForFontsAndLayout(): Promise<void> {
+  await document.fonts.ready
+
+  await new Promise<void>((resolve) => {
+    requestAnimationFrame(() => {
+      resolve()
+    })
+  })
+  await new Promise<void>((resolve) => {
+    requestAnimationFrame(() => {
+      resolve()
+    })
+  })
+}
+
 export const afterEach: AfterEach<WebRenderer> = async (context) => {
   // A story with no play function only has its render awaited before
   // afterEach runs (see storybook/dist/preview/runtime.js's runStory()), so
   // a fire-and-forget fetch() from a mount-time effect can still be in
   // flight here — wait for it before the checks read their state.
   await waitForPendingApiRequests()
+  await waitForFontsAndLayout()
   for (const check of checks) {
     check.assert(context.parameters, context.canvasElement)
   }
