@@ -35,6 +35,7 @@ describe('waitForWebFontsAndLayout', () => {
       progress.push('settled')
     })
     progress.push('pending')
+    progress.push(`before-fonts:${String(frames.length)}`)
 
     resolveFonts()
     await Promise.resolve()
@@ -52,6 +53,8 @@ describe('waitForWebFontsAndLayout', () => {
     secondFrame(0)
     await waiting
 
-    expect(progress.join('|')).toBe('pending|font-frame:1|next-frame:1|settled')
+    expect(progress.join('|')).toBe(
+      'pending|before-fonts:0|font-frame:1|next-frame:1|settled',
+    )
   })
 })
