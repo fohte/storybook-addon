@@ -68,7 +68,7 @@
   "devDependencies": {
     "@commitlint/cli": "21.2.4",
     "@fohte/eslint-config": "0.5.1",
-    "@ninoseki/eslint-plugin-neverthrow": "0.3.2",
+    "@ninoseki/eslint-plugin-neverthrow": "0.4.0",
     "@storybook/addon-vitest": "10.6.9",
     "@storybook/html-vite": "10.6.9",
     "@storycap-testrun/browser": "3.1.3",
