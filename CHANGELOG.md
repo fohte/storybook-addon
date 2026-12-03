@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.2.3](https://github.com/fohte/storybook-addon/compare/v0.2.2...v0.2.3) (2026-12-03)
+
+
+### Bug Fixes
+
+* **preview:** unblock checks on stalled fonts ([#104](https://github.com/fohte/storybook-addon/issues/104)) ([b00f768](https://github.com/fohte/storybook-addon/commit/b00f7680e53510d668bc9a25ff0899ba46cbeca8))
+* **preview:** wait for web fonts before checks ([#102](https://github.com/fohte/storybook-addon/issues/102)) ([e45a2d5](https://github.com/fohte/storybook-addon/commit/e45a2d53993a3bc4b9bddace9eb4a5c72c38ced0))
+
 ## [0.2.2](https://github.com/fohte/storybook-addon/compare/v0.2.1...v0.2.2) (2026-12-03)
 
 
