@@ -1,21 +1,46 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+// @vitest-environment node
 
-import { afterEach as storybookAfterEach } from '#preview.js'
+import { JSDOM } from 'jsdom'
+import {
+  afterAll,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from 'vitest'
 
-const originalDocumentFonts = Object.getOwnPropertyDescriptor(document, 'fonts')
+const dom = new JSDOM()
+
+class TestPerformanceObserver {
+  observe(): void {}
+
+  disconnect(): void {}
+}
+
+beforeEach(() => {
+  vi.stubGlobal('window', dom.window)
+  vi.stubGlobal('document', dom.window.document)
+  vi.stubGlobal(
+    'getComputedStyle',
+    dom.window.getComputedStyle.bind(dom.window),
+  )
+  vi.stubGlobal('PerformanceObserver', TestPerformanceObserver)
+})
 
 afterEach(() => {
   document.body.replaceChildren()
   vi.unstubAllGlobals()
-  if (originalDocumentFonts === undefined) {
-    Reflect.deleteProperty(document, 'fonts')
-  } else {
-    Object.defineProperty(document, 'fonts', originalDocumentFonts)
-  }
+})
+
+afterAll(() => {
+  dom.window.close()
 })
 
 describe('preview afterEach', () => {
   it('waits for fonts and ResizeObserver layout updates before checking overflow', async () => {
+    const { afterEach: storybookAfterEach } = await import('#preview.js')
     let resolveFonts: () => void = () => {}
     const fontsReady = new Promise<void>((resolve) => {
       resolveFonts = resolve
@@ -67,7 +92,7 @@ describe('preview afterEach', () => {
       disconnect(): void {}
     }
     vi.stubGlobal('ResizeObserver', TestResizeObserver)
-    const resizeObserver = new TestResizeObserver(() => {
+    const resizeObserver = new ResizeObserver(() => {
       scrollWidth = 45
     })
     resizeObserver.observe(component)
