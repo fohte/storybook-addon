@@ -10,9 +10,7 @@ import { createStorybookProject } from './src/vitest-plugin.ts'
 
 const rootDir = import.meta.dirname
 
-// Inline vitest projects don't inherit the root `resolve.alias` on the
-// vitest@4.1.11 pinned here, unlike vitest 5's default — so every project
-// that imports a `#*.js` path needs its own copy.
+// Vitest 5 inline projects inherit the root `resolve.alias`.
 const resolve = {
   alias: [
     {
@@ -27,7 +25,6 @@ export default defineConfig({
   test: {
     projects: [
       {
-        resolve,
         test: {
           name: 'unit',
           environment: 'jsdom',
@@ -50,7 +47,6 @@ export default defineConfig({
           screenshotsSubdir: 'fixture',
           setupFiles: ['./.storybook/vitest.setup.ts'],
         }),
-        resolve,
       },
     ],
     // Spelled out (matching Vitest's own default) so knip's static analysis
