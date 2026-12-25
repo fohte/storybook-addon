@@ -2,12 +2,6 @@ import { setProjectAnnotations } from 'storybook/preview-api'
 import { getProjectAnnotations } from 'virtual:/@storybook/builder-vite/project-annotations.js'
 import { beforeEach, inject } from 'vitest'
 
-declare module 'vitest' {
-  interface ProvidedContext {
-    fohteStorybookAddonViewport: { width: number; height: number }
-  }
-}
-
 const VIEWPORT_NAME = '__fohteStorybookAddonViewport'
 
 const { width, height } = inject('fohteStorybookAddonViewport')

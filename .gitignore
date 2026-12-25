@@ -54,6 +54,9 @@ lib
 # Screenshots produced by the storybook-fixture vitest project (vitest.config.ts)
 __screenshots__
 
+# Warnings written by @storycap-testrun/browser
+__storycap_diagnostics__
+
 # Optional npm cache directory
 .npm
 

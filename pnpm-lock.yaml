@@ -201,8 +201,8 @@ importers:
         specifier: 10.6.10
         version: 10.6.10(storybook@10.6.10(prettier@3.10.2)(react@19.2.8))(vite@8.2.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))
       '@storycap-testrun/browser':
-        specifier: 3.1.3
-        version: 3.1.3(@vitest/browser-playwright@5.1.2)
+        specifier: 3.2.0
+        version: 3.2.0(@vitest/browser-playwright@5.1.2)
       '@tsconfig/node-lts':
         specifier: 24.0.1
         version: 24.0.1
@@ -1364,14 +1364,14 @@ packages:
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
-  '@storycap-testrun/browser@3.1.3':
-    resolution: {integrity: sha512-7ogrWI1jsrLUWcXc1kXI139OXZ3YXZxjYZmrMbxwwS/PZpthui45GdoycsBypFWss12vVwDz5J8T0goIKbvySA==}
+  '@storycap-testrun/browser@3.2.0':
+    resolution: {integrity: sha512-zxqilLXZjsmaK5VklwTLSfbJOzRLD0N/vwioRENBdqsQsPJ+bBgpWsQqYbvXBTDiJfxDbB6z8X69qpocaqoBrQ==}
     engines: {node: '>=22'}
     peerDependencies:
       '@vitest/browser-playwright': '*'
 
-  '@storycap-testrun/internal@3.1.3':
-    resolution: {integrity: sha512-2JHxc/PFY3in3EwYXIurQ66vN+xhm2bfFyNNv4bjMTkHx5U8P7LvPE8/IYEE1FaB8gNRDo0uRP7wotPo9XfhXQ==}
+  '@storycap-testrun/internal@3.2.0':
+    resolution: {integrity: sha512-XqTUvuNKLwzs5IziWl5swySXJCvb/F+Z46IQUa2CY6NTn9BrLI/ubUvVV7JSUUSBNJRZP3SNi9s17hYH6k87qg==}
     engines: {node: '>=22'}
 
   '@testing-library/dom@10.4.1':
@@ -3688,12 +3688,12 @@ snapshots:
     dependencies:
       react: 19.2.8
 
-  '@storycap-testrun/browser@3.1.3(@vitest/browser-playwright@5.1.2)':
+  '@storycap-testrun/browser@3.2.0(@vitest/browser-playwright@5.1.2)':
     dependencies:
-      '@storycap-testrun/internal': 3.1.3
+      '@storycap-testrun/internal': 3.2.0
       '@vitest/browser-playwright': 5.1.2(playwright@1.65.2)(vite@8.2.2(@types/node@24.19.4)(esbuild@0.28.2)(jiti@2.7.0)(yaml@2.9.1))(vitest@5.1.2)
 
-  '@storycap-testrun/internal@3.1.3': {}
+  '@storycap-testrun/internal@3.2.0': {}
 
   '@testing-library/dom@10.4.1':
     dependencies:
