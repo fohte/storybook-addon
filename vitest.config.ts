@@ -34,10 +34,8 @@ export default defineConfig({
           exclude: [...configDefaults.exclude, 'lib/**'],
         },
       },
-      // Dogfoods createStorybookProject against a fixture story taller than
-      // the viewport by a non-multiple amount, so a regression in storycap's
-      // fullPage capture shows up as a failing pixel assertion instead of only
-      // being caught by a downstream consumer's own VRT run.
+      // Dogfoods createStorybookProject with a story taller than the viewport,
+      // so broken fullPage capture in storycap fails a pixel assertion.
       {
         ...createStorybookProject({
           name: 'storybook-fixture',

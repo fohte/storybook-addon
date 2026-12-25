@@ -180,9 +180,6 @@ export function createStorybookProject({
         // Pin the browser's timezone so time-dependent stories (calendar
         // "now" indicators, relative timestamps) render identically
         // regardless of the host machine's local timezone.
-        //
-        // The Playwright page starts at the story `viewport`. Storycap resizes
-        // the page while capturing and restores it afterwards.
         provider: playwright({
           contextOptions: { timezoneId: 'Asia/Tokyo', viewport },
           launchOptions: { args: [...BLOCK_EXTERNAL_REQUESTS_ARGS] },
