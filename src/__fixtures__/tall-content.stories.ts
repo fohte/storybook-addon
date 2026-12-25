@@ -1,18 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/html-vite'
 import { expect } from 'storybook/test'
+import { onTestFinished } from 'vitest'
 import { commands } from 'vitest/browser'
 
 import { findTransparentRows } from '#__fixtures__/find-transparent-rows.js'
-
-declare module 'vitest/browser' {
-  interface BrowserCommands {
-    __storycap_takeScreenshot: (
-      filepath: string,
-      options: { fullPage?: boolean },
-    ) => Promise<string>
-    __storycap_prepareViewport: () => Promise<void>
-  }
-}
 
 // Not a multiple of the 800px viewport height the storybook-fixture project
 // (vitest.config.ts) configures, so capturing it always needs more than one
@@ -65,34 +56,32 @@ async function decodeScreenshot(base64Png: string): Promise<{
 }
 
 export const CapturesFullPageWithoutClipping: Story = {
-  play: async () => {
-    // storycap's own afterEach hook (see .storybook/vitest.setup.ts) runs
-    // __storycap_prepareViewport before capturing; calling
-    // __storycap_takeScreenshot directly from play() (before that hook
-    // runs) skips it, leaving the iframe at Vitest's default size instead
-    // of the story viewport.
-    await commands.__storycap_prepareViewport()
-
+  play: ({ id, name }) => {
     // The rendered page's actual scroll height, not CONTENT_HEIGHT itself —
     // Storybook's own preview chrome adds margin/padding around the story
-    // root, so the two aren't the same number. This is the same
-    // `Math.max(body, documentElement)` calculation takeScreenshot() uses to
-    // decide how many tiles to capture.
+    // root, so the two aren't the same number.
     const expectedHeight = Math.max(
       document.body.scrollHeight,
       document.documentElement.scrollHeight,
     )
 
-    const base64 = await commands.__storycap_takeScreenshot(
-      '__screenshots__/fixture-verify/taller-than-viewport.png',
-      { fullPage: true },
-    )
+    // The setup file's afterEach writes the screenshot, so it can only be read
+    // once the test has finished.
+    onTestFinished(async ({ task }) => {
+      const filepath = await commands.resolveScreenshotFilepath({
+        id,
+        file: task.file.name,
+        name,
+        displayName: name,
+        testName: '',
+      })
+      const base64 = await commands.readFile(filepath, 'base64')
+      const { height, transparentRows } = await decodeScreenshot(base64)
 
-    const { height, transparentRows } = await decodeScreenshot(base64)
-
-    await expect({ height, transparentRows }).toEqual({
-      height: expectedHeight,
-      transparentRows: [],
+      await expect({ height, transparentRows }).toEqual({
+        height: expectedHeight,
+        transparentRows: [],
+      })
     })
   },
 }

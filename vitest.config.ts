@@ -35,10 +35,9 @@ export default defineConfig({
         },
       },
       // Dogfoods createStorybookProject against a fixture story taller than
-      // the viewport by a non-multiple amount, so a regression in the
-      // fullPage tiling/clip path (see storycap-fullpage-stitch.ts) shows up
-      // as a failing pixel assertion instead of only being caught by a
-      // downstream consumer's own VRT run.
+      // the viewport by a non-multiple amount, so a regression in storycap's
+      // fullPage capture shows up as a failing pixel assertion instead of only
+      // being caught by a downstream consumer's own VRT run.
       {
         ...createStorybookProject({
           name: 'storybook-fixture',

@@ -6,9 +6,11 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 import storycap from '@storycap-testrun/browser/vitest-plugin'
 import { playwright } from '@vitest/browser-playwright'
 
-import { storycapFullPageStitch } from '#storycap-fullpage-stitch.js'
-
-export { storycapFullPageStitch } from '#storycap-fullpage-stitch.js'
+declare module 'vitest' {
+  interface ProvidedContext {
+    fohteStorybookAddonViewport: { width: number; height: number }
+  }
+}
 
 // @storycap-testrun/browser ships a bundled .d.ts with its own copy of vite's
 // `Plugin` type, so it's structurally identical but nominally unrelated to
@@ -154,33 +156,8 @@ export function createStorybookProject({
         },
       }),
     ),
-    storycapFullPageStitch({ viewport }),
   ]
 
-  // storycapFullPageStitch's own comment explains why plugin order is what
-  // makes it an override of storycap's `__storycap_takeScreenshot` — check
-  // that order here (by plugin name, since storycap's own plugin type is
-  // cast to `any` above) instead of leaving a reorder to silently resurrect
-  // the fullPage tiling bug it fixes.
-  const storycapIndex = plugins.findIndex(
-    (p: { name?: string }) => p.name === 'vitest:screenshot',
-  )
-  const fullPageStitchIndex = plugins.findIndex(
-    (p: { name?: string }) => p.name === 'storycap-fullpage-stitch-fix',
-  )
-  if (fullPageStitchIndex < storycapIndex) {
-    // eslint-disable-next-line no-restricted-syntax -- config-load-time invariant check, mirrors storycapNetworkIdle's fail-fast pattern above
-    throw new Error(
-      'storycapFullPageStitch must be registered after storycap in the plugins array for its __storycap_takeScreenshot override to take effect',
-    )
-  }
-
-  // storybookTest() below returns a Promise that starts loading a real
-  // Storybook config from `configDir` as soon as it's constructed — nothing
-  // but Vite's own plugin container ever awaits that Promise, so calling
-  // this factory directly against a synthetic `rootDir` in a unit test
-  // surfaces it as an unhandled rejection instead of a useful assertion.
-  // This branch is covered by running against a real Storybook config instead.
   return {
     plugins,
     test: {
@@ -204,13 +181,8 @@ export function createStorybookProject({
         // "now" indicators, relative timestamps) render identically
         // regardless of the host machine's local timezone.
         //
-        // `viewport` must match the story `viewport` above: Vitest's own
-        // iframe sizing (`__storycap_prepareViewport`) only resizes the
-        // iframe's wrapper div via CSS, it never touches the Playwright
-        // page's own viewport, which otherwise stays at Chromium's 1280x720
-        // default. `page.screenshot({ clip })` clips to the page's actual
-        // viewport regardless of the CSS layout, so a shorter page viewport
-        // silently truncates every fullPage tile's clip rect below it.
+        // The Playwright page starts at the story `viewport`. Storycap resizes
+        // the page while capturing and restores it afterwards.
         provider: playwright({
           contextOptions: { timezoneId: 'Asia/Tokyo', viewport },
           launchOptions: { args: [...BLOCK_EXTERNAL_REQUESTS_ARGS] },
